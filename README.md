@@ -27,7 +27,7 @@ This project completely replaces paid SaaS monitoring alternatives (such as Feed
 
 On the first run for a new feed, existing articles are saved silently; only articles published afterwards are sent.
 
-**Keyword mode** (`URLS` in `monitor.py`) — only text containing *"otevřených dveří"*:
+**Keyword mode** (`URLS` in `monitor.py`) — only text matching `KEYWORDS`: *otevřených dveří, den/dny otevřen…, nanečisto, informační schůzk…, uchazeč…, přijímací, zápis…, open day, DOD*:
 1. `https://medlanky-stredni.scioskola.cz/aktuality` (Střední ScioŠkola Brno – Medlánky)
 2. `https://www.gml.cz/kalendar` (Gymnázium Matyáše Lercha)
 3. `https://www.mgbrno.cz/aktuality/` (Masarykovo gymnázium)

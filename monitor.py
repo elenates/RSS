@@ -6,7 +6,7 @@ from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
 
 # Target URLs for web monitoring
-# Keyword mode: notify only when a page mentions "otevřených dveří"
+# Keyword mode: notify only when a page mentions one of KEYWORDS
 URLS = [
     "https://medlanky-stredni.scioskola.cz/aktuality",
     "https://www.gml.cz/kalendar",
@@ -18,6 +18,14 @@ URLS = [
 NEWS_FEEDS = [
     "https://trnita.scioskola.cz/aktuality/",
 ]
+
+# Words that usually mean an open day or admissions info (case-insensitive).
+# "DOD" must be uppercase and a separate word, so it doesn't match e.g. "dodatek".
+KEYWORDS = re.compile(
+    r"otevřených dveří|dny? otevřen|nanečisto|informační schůzk|"
+    r"uchazeč|přijímací|zápis|open day|(?-i:\bDOD\b)",
+    re.IGNORECASE,
+)
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 
@@ -156,8 +164,8 @@ def main():
                 
             soup = BeautifulSoup(response.text, "html.parser")
             
-            # Replaced 'text=' with 'string=' to eliminate the DeprecationWarning completely
-            found_items = soup.find_all(string=re.compile(r"otevřených dveří", re.IGNORECASE))
+            # Find every text fragment that contains one of the keywords
+            found_items = soup.find_all(string=KEYWORDS)
             
             for item in found_items:
                 clean_text = item.strip()
@@ -169,7 +177,7 @@ def main():
                 # Check against the actual original records
                 if unique_key not in new_history:
                     print(f"New event discovered: {clean_text}")
-                    msg = f"🔔 *Найден День открытых дверей!*\n\n📝 {clean_text}\n\n🔗 [Перейти на сайт]({url})"
+                    msg = f"🔔 *Новость для поступающих!*\n\n📝 {escape_md(clean_text)}\n\n🔗 [Перейти на сайт]({url})"
                     send_telegram(msg)
                     new_history.append(unique_key)
                     has_updates = True
