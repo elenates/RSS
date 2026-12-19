@@ -22,10 +22,15 @@ This project completely replaces paid SaaS monitoring alternatives (such as Feed
 
 ## 🌐 Monitored Websites
 
-The monitor currently tracks the following endpoints:
-1. `https://scioskola.cz` (ScioŠkola Trnitá)
-2. `https://scioskola.cz` (Střední ScioŠkola Brno)
-3. `https://gml.cz` (Gymnázium Matyáše Lercha)
+**All-news mode** (`NEWS_FEEDS` in `monitor.py`) — every new article is sent, whatever its title:
+1. `https://trnita.scioskola.cz/aktuality/` (ScioŠkola Trnitá)
+
+On the first run for a new feed, existing articles are saved silently; only articles published afterwards are sent.
+
+**Keyword mode** (`URLS` in `monitor.py`) — only text matching `KEYWORDS`: *otevřených dveří, den/dny otevřen…, nanečisto, informační schůzk…, uchazeč…, přijímací, zápis…, open day, DOD*:
+1. `https://medlanky-stredni.scioskola.cz/aktuality` (Střední ScioŠkola Brno – Medlánky)
+2. `https://www.gml.cz/kalendar` (Gymnázium Matyáše Lercha)
+3. `https://www.mgbrno.cz/aktuality/` (Masarykovo gymnázium)
 
 ---
 
