@@ -10,7 +10,8 @@ from bs4 import BeautifulSoup
 URLS = [
     "https://medlanky-stredni.scioskola.cz/aktuality",
     "https://www.gml.cz/kalendar",
-    "https://www.mgbrno.cz/aktuality/"
+    "https://www.mgbrno.cz/aktuality/",
+    "https://www.gyrec.cz/"
 ]
 
 # All-news mode: notify about EVERY new article on these listing pages,
