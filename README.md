@@ -31,6 +31,7 @@ On the first run for a new feed, existing articles are saved silently; only arti
 1. `https://medlanky-stredni.scioskola.cz/aktuality` (Střední ScioŠkola Brno – Medlánky)
 2. `https://www.gml.cz/kalendar` (Gymnázium Matyáše Lercha)
 3. `https://www.mgbrno.cz/aktuality/` (Masarykovo gymnázium)
+4. `https://www.gyrec.cz/` (Gymnázium Brno-Řečkovice, news on the homepage)
 
 ---
 
